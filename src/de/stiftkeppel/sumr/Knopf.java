@@ -1,3 +1,5 @@
+package de.stiftkeppel.sumr;
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -9,7 +11,7 @@ public class Knopf {
 
     public Knopf(int breite, int hoehe, int xPosition, int yPosition, String text) {
         if (Bildschirm.mainWindow == null) {
-            System.out.println("Kein Bildschirm gefunden.");
+            System.out.println("Kein de.stiftkeppel.sumr.Bildschirm gefunden.");
             return;
         } else {
             button = new JButton(text);

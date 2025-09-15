@@ -1,7 +1,9 @@
+package de.stiftkeppel.sumr;
+
 import java.awt.event.*;
 
 /**
- * Die Klasse {@code Tastatur} verfolgt Tastendrücke und merkt sich,
+ * Die Klasse {@code de.stiftkeppel.sumr.Tastatur} verfolgt Tastendrücke und merkt sich,
  * ob eine Taste aktuell gedrückt gehalten wird oder ob sie seit dem letzten
  * Abfragen gedrückt wurde.
  *
@@ -14,11 +16,11 @@ import java.awt.event.*;
  *
  * <h2>Beispiel</h2>
  * <pre>{@code
- * Tastatur t = new Tastatur();
+ * de.stiftkeppel.sumr.Tastatur t = new de.stiftkeppel.sumr.Tastatur();
  * if (t.tasteWurdeGedrueckt('a')) {
  *     System.out.println("A wurde gedrückt");
  * }
- * if (t.tasteWurdeGedrueckt(Tastatur.BesondereTasten.LEERTASTE)) {
+ * if (t.tasteWurdeGedrueckt(de.stiftkeppel.sumr.Tastatur.BesondereTasten.LEERTASTE)) {
  *     System.out.println("Leertaste einmalig gedrückt");
  * }
  * if (t.tasteIstGedrueckt('b') {
@@ -48,8 +50,8 @@ public class Tastatur {
     }
 
     /**
-     * Initialisiert die Tastatur.
-     * Gibt eine Meldung aus, falls kein Bildschirm vorhanden ist.
+     * Initialisiert die de.stiftkeppel.sumr.Tastatur.
+     * Gibt eine Meldung aus, falls kein de.stiftkeppel.sumr.Bildschirm vorhanden ist.
      */
     public Tastatur() {
         keyPressedTable = new boolean[128];
@@ -60,7 +62,7 @@ public class Tastatur {
         }
 
         if (Bildschirm.mainWindow == null) {
-            System.out.println("Kein Bildschirm gefunden.");
+            System.out.println("Kein de.stiftkeppel.sumr.Bildschirm gefunden.");
         } else {
             Bildschirm.mainWindow.frame.addKeyListener(new KeyAdapter() {
                 public void keyPressed(KeyEvent e) {

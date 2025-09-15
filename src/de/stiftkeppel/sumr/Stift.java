@@ -1,31 +1,33 @@
+package de.stiftkeppel.sumr;
+
 import java.awt.*;
 import java.awt.geom.Ellipse2D;
 
 /**
- * Die Klasse {@code Stift} ist ein „Zeichenstift“, mit dem man
- * Linien, Texte und einfache Formen auf dem Bildschirm malen kann.
+ * Die Klasse {@code de.stiftkeppel.sumr.Stift} ist ein „Zeichenstift“, mit dem man
+ * Linien, Texte und einfache Formen auf dem de.stiftkeppel.sumr.Bildschirm malen kann.
  *
  * <p>
- * Ein Stift hat eine Position (x,y), eine Richtung (Winkel) und
+ * Ein de.stiftkeppel.sumr.Stift hat eine Position (x,y), eine Richtung (Winkel) und
  * kann entweder „oben“ (zeichnet nicht) oder „unten“ (zeichnet) sein.
  * </p>
  *
  * <h2>Spickzettel der wichtigsten Befehle</h2>
  * <ul>
- *   <li>{@link #down()} – Stift absenken (zeichnet)</li>
- *   <li>{@link #up()} – Stift anheben (zeichnet nicht)</li>
- *   <li>{@link #moveBy(int)} – bewegt den Stift um eine Anzahl Schritte in aktueller Richtung</li>
- *   <li>{@link #turnBy(int)} – dreht den Stift um Grad im Uhrzeigersinn</li>
- *   <li>{@link #turnTo(int)} – setzt den Stift auf einen absoluten Winkel</li>
- *   <li>{@link #writeText(String)} – schreibt Text an aktueller Position</li>
- *   <li>{@link #drawCircle(int)} – zeichnet einen Kreis mit gegebenem Radius</li>
- *   <li>{@link #drawRectangle(int, int)} – zeichnet ein Rechteck (Breite, Höhe)</li>
+ *   <li>{@link #runter()} – de.stiftkeppel.sumr.Stift absenken (zeichnet)</li>
+ *   <li>{@link #hoch()} – de.stiftkeppel.sumr.Stift anheben (zeichnet nicht)</li>
+ *   <li>{@link #bewegeUm(int)} – bewegt den de.stiftkeppel.sumr.Stift um eine Anzahl Schritte in aktueller Richtung</li>
+ *   <li>{@link #dreheUm(int)} – dreht den de.stiftkeppel.sumr.Stift um Grad im Uhrzeigersinn</li>
+ *   <li>{@link #dreheBis(int)} – setzt den de.stiftkeppel.sumr.Stift auf einen absoluten Winkel</li>
+ *   <li>{@link #schreibeText(String)} – schreibt Text an aktueller Position</li>
+ *   <li>{@link #zeichneKreis(int)} – zeichnet einen Kreis mit gegebenem Radius</li>
+ *   <li>{@link #zeichneRechteck(int, int)} – zeichnet ein Rechteck (Breite, Höhe)</li>
  * </ul>
  *
  * <h2>Beispiel</h2>
  * <pre>{@code
- * Stift stift = new Stift();
- * stift.setzeRunter();          // Stift runter: zeichnet jetzt
+ * de.stiftkeppel.sumr.Stift stift = new de.stiftkeppel.sumr.Stift();
+ * stift.setzeRunter();          // de.stiftkeppel.sumr.Stift runter: zeichnet jetzt
  * stift.bewegeUm(100);          // Linie 100 Pixel nach rechts
  * stift.dreheUm(90);            // Richtung nach unten
  * stift.bewegeUm(50);           // Linie 50 Pixel nach unten
@@ -44,19 +46,19 @@ public class Stift {
     /** Aktueller Winkel in Grad (0 = rechts, 90 = unten, 180 = links, 270 = oben). */
     protected int angle;
 
-    /** {@code true}, wenn der Stift unten ist (zeichnet Linien). */
+    /** {@code true}, wenn der de.stiftkeppel.sumr.Stift unten ist (zeichnet Linien). */
     protected boolean down;
 
     /** Das Panel, auf dem gezeichnet wird. */
     protected libPanel panel;
 
     /**
-     * Erzeugt einen neuen Stift.
-     * Anfangsposition: (0,0), Winkel = 0°, Stift oben (zeichnet noch nicht).
+     * Erzeugt einen neuen de.stiftkeppel.sumr.Stift.
+     * Anfangsposition: (0,0), Winkel = 0°, de.stiftkeppel.sumr.Stift oben (zeichnet noch nicht).
      */
     public Stift(){
         if (Bildschirm.mainWindow == null) {
-            System.out.println("Kein Bildschirm gefunden.");
+            System.out.println("Kein de.stiftkeppel.sumr.Bildschirm gefunden.");
             return;
         } else {
             panel = Bildschirm.mainWindow.panel;
@@ -68,13 +70,13 @@ public class Stift {
     }
 
     /**
-     * Bewegt den Stift an eine bestimmte Stelle.
-     * Wenn der Stift unten ist, wird eine Linie dorthin gezeichnet.
+     * Bewegt den de.stiftkeppel.sumr.Stift an eine bestimmte Stelle.
+     * Wenn der de.stiftkeppel.sumr.Stift unten ist, wird eine Linie dorthin gezeichnet.
      *
      * @param xPosition neue X-Position
      * @param yPosition neue Y-Position
      */
-    public void moveTo(int xPosition, int yPosition){
+    public void bewegeBis(int xPosition, int yPosition){
         int tmpX = this.xPosition;
         int tmpY = this.yPosition;
         this.xPosition = xPosition;
@@ -85,13 +87,13 @@ public class Stift {
     }
 
     /**
-     * Bewegt den Stift um eine bestimmte Schrittzahl
+     * Bewegt den de.stiftkeppel.sumr.Stift um eine bestimmte Schrittzahl
      * in die aktuelle Richtung.
-     * Wenn der Stift unten ist, wird eine Linie gezeichnet.
+     * Wenn der de.stiftkeppel.sumr.Stift unten ist, wird eine Linie gezeichnet.
      *
      * @param schritteInRichtung Anzahl der Schritte
      */
-    public void moveBy(int schritteInRichtung){
+    public void bewegeUm(int schritteInRichtung){
         int g = (int) (Math.sin(Math.toRadians(this.angle)) * schritteInRichtung);
         int a = (int) (Math.cos(Math.toRadians(this.angle)) * schritteInRichtung);
         int tmpX = this.xPosition;
@@ -109,31 +111,31 @@ public class Stift {
      *
      * @param angle neuer Winkel in Grad (0 = rechts, 90 = unten, …)
      */
-    public void turnTo(int angle) {
+    public void dreheBis(int angle) {
         this.angle = angle;
     }
 
     /**
-     * Dreht den Stift relativ um {@code angle}.
+     * Dreht den de.stiftkeppel.sumr.Stift relativ um {@code angle}.
      * Positive Werte = Drehung im Uhrzeigersinn.
      * Negative Werte = Drehung gegen den Uhrzeigersinn.
      *
      * @param angle Drehwinkel in Grad
      */
-    public void turnBy(int angle){
+    public void dreheUm(int angle){
         this.angle = (this.angle + angle) % 360;
         if (this.angle < 0) {
             this.angle += 360;
         }
     }
 
-    /** Hebt den Stift an – es wird nichts mehr gezeichnet. */
-    public void up(){
+    /** Hebt den de.stiftkeppel.sumr.Stift an – es wird nichts mehr gezeichnet. */
+    public void hoch(){
         down = false;
     }
 
-    /** Senkt den Stift ab – Bewegungen zeichnen Linien. */
-    public void down(){
+    /** Senkt den de.stiftkeppel.sumr.Stift ab – Bewegungen zeichnen Linien. */
+    public void runter(){
         down = true;
     }
 
@@ -142,16 +144,16 @@ public class Stift {
      *
      * @return Winkel in Grad (0–359)
      */
-    public int getCurrentAngle(){
+    public int holeAktuellenWinkel(){
         return angle;
     }
 
     /**
-     * Prüft, ob der Stift unten ist.
+     * Prüft, ob der de.stiftkeppel.sumr.Stift unten ist.
      *
-     * @return {@code true}, wenn der Stift unten ist, sonst {@code false}
+     * @return {@code true}, wenn der de.stiftkeppel.sumr.Stift unten ist, sonst {@code false}
      */
-    public boolean isDown(){
+    public boolean istUnten(){
         return down;
     }
 
@@ -160,7 +162,7 @@ public class Stift {
      *
      * @param text Text, der ausgegeben wird
      */
-    public void writeText(String text){
+    public void schreibeText(String text){
         getGraphics().drawString(text, this.xPosition,this.yPosition);
     }
 
@@ -169,7 +171,7 @@ public class Stift {
      *
      * @param radius Radius des Kreises
      */
-    public void drawCircle(int radius){
+    public void zeichneKreis(int radius){
         Shape theCircle = new Ellipse2D.Double(xPosition - radius, yPosition - radius, 2.0 * radius, 2.0 * radius);
         getGraphics().draw(theCircle);
     }
@@ -183,15 +185,15 @@ public class Stift {
     /**
      * Zeichnet ein Rechteck mit linker oberer Ecke an der aktuellen Position.
      *
-     * @param width Breite des Rechtecks
-     * @param height  Höhe des Rechtecks
+     * @param breite Breite des Rechtecks
+     * @param hoehe  Höhe des Rechtecks
      */
-    public void drawRectangle(int width, int height){
+    public void zeichneRechteck(int breite, int hoehe){
 
-        getGraphics().drawRect(xPosition, yPosition, width, height);
+        getGraphics().drawRect(xPosition, yPosition, breite, hoehe);
     }
 
-    public void drawFilledRectangle(int width, int height){
-        getGraphics().fillRect(xPosition, yPosition, width, height);
+    public void zeichneAusgefuelltesRechteck(int breite, int hoehe){
+        getGraphics().fillRect(xPosition, yPosition, breite, hoehe);
     }
 }

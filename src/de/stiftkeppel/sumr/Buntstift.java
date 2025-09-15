@@ -1,3 +1,5 @@
+package de.stiftkeppel.sumr;
+
 import java.awt.*;
 
 public class Buntstift extends Stift {

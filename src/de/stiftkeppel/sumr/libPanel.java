@@ -1,4 +1,4 @@
-
+package de.stiftkeppel.sumr;
 
 import java.awt.*;
 import java.awt.image.*;

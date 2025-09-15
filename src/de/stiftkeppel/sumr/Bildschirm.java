@@ -1,14 +1,16 @@
+package de.stiftkeppel.sumr;
+
 import java.awt.*;
 import javax.swing.*;
 
 /**
- * Die Klasse {@code Bildschirm} repräsentiert das Anwendungsfenster mit einer
+ * Die Klasse {@code de.stiftkeppel.sumr.Bildschirm} repräsentiert das Anwendungsfenster mit einer
  * Zeichenfläche.
  *
  *
  * <h2>Spickzettel der wichtigsten Befehle</h2>
  * <ul>
- *   <li>{@link #setzePosition(int, int)} – verschiebt das Fenster auf dem Bildschirm.</li>
+ *   <li>{@link #setzePosition(int, int)} – verschiebt das Fenster auf dem de.stiftkeppel.sumr.Bildschirm.</li>
  *   <li>{@link #holeXPosition()} und {@link #holeYPosition()} – liefert die aktuelle Fensterposition.</li>
  *   <li>{@link #holeBreite()} und {@link #holeHoehe()} – liefert Breite und Höhe des Panels.</li>
  *   <li>{@link #loescheAlles(Color)} – löscht den Inhalt mit einer Farbe.</li>
@@ -19,8 +21,8 @@ import javax.swing.*;
  *
  * <h2>Beispiel</h2>
  * <pre>{@code
- * Bildschirm screen = new Bildschirm(100, 100, 400, 300, "Mein Fenster");
- * screen.allesLoeschen();         // Bildschirm weiß füllen
+ * de.stiftkeppel.sumr.Bildschirm screen = new de.stiftkeppel.sumr.Bildschirm(100, 100, 400, 300, "Mein Fenster");
+ * screen.allesLoeschen();         // de.stiftkeppel.sumr.Bildschirm weiß füllen
  * // hier könnte man eigene Zeichenoperationen ausführen
  * screen.allesZeichnen();         // alles anzeigen und Frame-Limit einhalten
  * }</pre>
@@ -36,10 +38,10 @@ public class Bildschirm {
     double lastFrameTime = 0;
 
     /**
-     * Erstellt einen neuen Bildschirm mit vorgegebener Position, Größe und Fenstertitel.
+     * Erstellt einen neuen de.stiftkeppel.sumr.Bildschirm mit vorgegebener Position, Größe und Fenstertitel.
      *
-     * @param xPosition X-Position des Fensters auf dem Bildschirm
-     * @param yPosition Y-Position des Fensters auf dem Bildschirm
+     * @param xPosition X-Position des Fensters auf dem de.stiftkeppel.sumr.Bildschirm
+     * @param yPosition Y-Position des Fensters auf dem de.stiftkeppel.sumr.Bildschirm
      * @param breite    Breite des Zeichenbereichs (in Pixel)
      * @param hoehe     Höhe des Zeichenbereichs (in Pixel)
      * @param fenstertitel Titel, der im Fensterrahmen angezeigt wird
@@ -48,7 +50,7 @@ public class Bildschirm {
         // initialize JFrame
 
         if (mainWindow != null) {
-            System.out.println("Es kann nur einen Bildschirm geben.");
+            System.out.println("Es kann nur einen de.stiftkeppel.sumr.Bildschirm geben.");
             return;
         } else {
             mainWindow = this;
@@ -72,7 +74,7 @@ public class Bildschirm {
     }
 
     /**
-     * Erstellt einen Bildschirm an der Standardposition (100,100) mit gegebener Panelgröße.
+     * Erstellt einen de.stiftkeppel.sumr.Bildschirm an der Standardposition (100,100) mit gegebener Panelgröße.
      *
      * @param breite  Breite des Zeichenbereichs
      * @param hoehe Höhe des Zeichenbereichs
@@ -112,7 +114,7 @@ public class Bildschirm {
     }
 
     /**
-     * Setzt die Position des Fensters auf dem Bildschirm.
+     * Setzt die Position des Fensters auf dem de.stiftkeppel.sumr.Bildschirm.
      *
      * @param xPosition neue X-Position des Fensters
      * @param yPosition neue Y-Position des Fensters

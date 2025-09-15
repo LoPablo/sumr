@@ -1,8 +1,10 @@
+package de.stiftkeppel.sumr;
+
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 
 /**
- * Die Klasse {@code Textfeld}  erstellt eine Texteingabe auf dem {@code Bildschirm}
+ * Die Klasse {@code de.stiftkeppel.sumr.Textfeld}  erstellt eine Texteingabe auf dem {@code de.stiftkeppel.sumr.Bildschirm}
  *
  * <h2>Spickzettel</h2>
  * <ul>
@@ -13,7 +15,7 @@ import java.awt.event.ActionEvent;
  *
  * <h2>Beispiel</h2>
  * <pre>{@code
- * Textfeld tf = new Textfeld(200, 24, 20, 20);
+ * de.stiftkeppel.sumr.Textfeld tf = new de.stiftkeppel.sumr.Textfeld(200, 24, 20, 20);
  * tf.setzeText("Name eingeben und Enter drücken");
  * // in der Spiel-/GUI-Schleife
  * if (tf.wurdeBestaetigt()) {
@@ -27,7 +29,7 @@ public class Textfeld {
     private JTextField textfield;
 
     /**
-     * Erzeugt ein Textfeld und fügt es dem Panel des Hauptfensters hinzu.
+     * Erzeugt ein de.stiftkeppel.sumr.Textfeld und fügt es dem Panel des Hauptfensters hinzu.
      *
      * @param breite    Breite des Textfelds in Pixeln
      * @param hoehe     Höhe des Textfelds in Pixeln
@@ -36,7 +38,7 @@ public class Textfeld {
      */
     public Textfeld(int breite, int hoehe, int xPosition, int yPosition) {
         if (Bildschirm.mainWindow == null) {
-            System.out.println("Kein Bildschirm gefunden.");
+            System.out.println("Kein de.stiftkeppel.sumr.Bildschirm gefunden.");
             return;
         } else {
             textfield = new JTextField();
@@ -53,7 +55,7 @@ public class Textfeld {
     }
 
     /**
-     * Erzeugt ein Textfeld an der Position (0,0) mit der angegebenen Größe.
+     * Erzeugt ein de.stiftkeppel.sumr.Textfeld an der Position (0,0) mit der angegebenen Größe.
      *
      * @param breite Breite des Textfelds
      * @param hoehe  Höhe des Textfelds
@@ -71,7 +73,7 @@ public class Textfeld {
     }
 
     /**
-     * Setzt den angezeigten Text im Textfeld.
+     * Setzt den angezeigten Text im de.stiftkeppel.sumr.Textfeld.
      * @param text neuer Text ({@code null} wird als leere Zeichenkette behandelt)
      */
     public void setzeText(String text){
@@ -79,7 +81,7 @@ public class Textfeld {
     }
 
     /**
-     * Liefert einmalig {@code true}, wenn das Textfeld seit dem letzten Aufruf
+     * Liefert einmalig {@code true}, wenn das de.stiftkeppel.sumr.Textfeld seit dem letzten Aufruf
      * per Enter bestätigt wurde.
      *
      * @return {@code true}, wenn zuletzt bestätigt, sonst {@code false}

@@ -1,12 +1,14 @@
+package de.stiftkeppel.sumr;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseWheelEvent;
 
 /**
- * Die Klasse {@code Maus} liefert Informationen über Mausposition,
+ * Die Klasse {@code de.stiftkeppel.sumr.Maus} liefert Informationen über Mausposition,
  * Mausradbewegung und die Zustände der Maustasten.
  *
- * <p>Die Klasse merkt sich die aktuelle X‑ und Y‑Position der Maus sowie,
+ * <p>Die Klasse merkt sich die aktuelle X‑ und Y‑Position der de.stiftkeppel.sumr.Maus sowie,
  * ob die linke, rechte oder mittlere Maustaste gedrückt wurde. Außerdem
  * wird gezählt, wie viele „Schritte“ das Mausrad seit dem letzten Abfragen gedreht wurde.</p>
  *
@@ -21,7 +23,7 @@ import java.awt.event.MouseWheelEvent;
  *
  * <h2>Beispiel</h2>
  * <pre>{@code
- * Maus maus = new Maus();
+ * de.stiftkeppel.sumr.Maus maus = new de.stiftkeppel.sumr.Maus();
  * int x = maus.holeXPosition();
  * int y = maus.holeYPosition();
  * if (maus.istLinkeTasteGedrueckt()) {
@@ -39,7 +41,7 @@ public class Maus {
     private int wheelNotches;
 
     /**
-     * Erstellt ein neues Maus-Objekt und registriert die notwendigen MouseListener.
+     * Erstellt ein neues de.stiftkeppel.sumr.Maus-Objekt und registriert die notwendigen MouseListener.
      */
     public Maus(){
         buttonL = false;
@@ -48,7 +50,7 @@ public class Maus {
         wheelNotches = 0;
 
         if (Bildschirm.mainWindow == null) {
-            System.out.println("Kein Bildschirm gefunden.");
+            System.out.println("Kein de.stiftkeppel.sumr.Bildschirm gefunden.");
         } else {
             Bildschirm.mainWindow.panel.addMouseListener(new MouseAdapter() {
                 @Override
@@ -85,7 +87,7 @@ public class Maus {
     }
 
     /**
-     * Liefert die aktuelle X‑Position der Maus.
+     * Liefert die aktuelle X‑Position der de.stiftkeppel.sumr.Maus.
      *
      * @return X‑Position in Pixeln
      */
@@ -94,7 +96,7 @@ public class Maus {
     }
 
     /**
-     * Liefert die aktuelle Y‑Position der Maus.
+     * Liefert die aktuelle Y‑Position der de.stiftkeppel.sumr.Maus.
      *
      * @return Y‑Position in Pixeln
      */
