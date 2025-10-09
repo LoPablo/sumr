@@ -1,6 +1,7 @@
 package de.stiftkeppel.sumr;
 
 import java.awt.*;
+import java.awt.geom.Arc2D;
 import java.awt.geom.Ellipse2D;
 
 /**
@@ -52,6 +53,8 @@ public class Stift {
     /** Das Panel, auf dem gezeichnet wird. */
     protected libPanel panel;
 
+    protected Bildschirm lastBildchirm;
+
     /**
      * Erzeugt einen neuen de.stiftkeppel.sumr.Stift.
      * Anfangsposition: (0,0), Winkel = 0°, de.stiftkeppel.sumr.Stift oben (zeichnet noch nicht).
@@ -61,7 +64,8 @@ public class Stift {
             System.out.println("Kein de.stiftkeppel.sumr.Bildschirm gefunden.");
             return;
         } else {
-            panel = Bildschirm.mainWindow.panel;
+            this.lastBildchirm = Bildschirm.mainWindow;
+            panel = this.lastBildchirm.panel;
         }
         xPosition = 0;
         yPosition = 0;
@@ -174,6 +178,16 @@ public class Stift {
     public void zeichneKreis(int radius){
         Shape theCircle = new Ellipse2D.Double(xPosition - radius, yPosition - radius, 2.0 * radius, 2.0 * radius);
         getGraphics().draw(theCircle);
+    }
+
+    public void zeichneOval(int radiusHoehe, int radiusBreite) {
+        Shape theOval = new Ellipse2D.Double(xPosition-radiusBreite, yPosition - radiusHoehe, 2.0 * radiusBreite, 2.0 * radiusHoehe);
+        getGraphics().draw(theOval);
+    }
+
+    public void zeichneTeilKreis(int radius, int startWinkel, int endWinkel){
+        Shape semiCircle = new Arc2D.Double(xPosition-radius, yPosition-radius, 2.0 * radius, 2.0 *radius, 1.0*startWinkel, 1.0*endWinkel, Arc2D.OPEN);
+        getGraphics().draw(semiCircle);
     }
 
     protected Graphics2D getGraphics() {

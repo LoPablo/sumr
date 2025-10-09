@@ -20,20 +20,8 @@ public class Main {
 
             win.loescheAlles();
 
-            for (int i = 0; i <= 700; i+=50){
-                for (int j = 0; j <= 700; j+=50){
-                    stif.bewegeBis(i,j);
-                    stif.runter();
+            stif.zeichneTeilKreis(10,0,180);
 
-                    stif.dreheUm(i);
-
-                    stif.bewegeUm(10);
-
-                    stif.zeichneKreis(30);
-                    stif.hoch();
-                }
-
-            }
 
 
 
@@ -42,7 +30,7 @@ public class Main {
 
             if (button.wurdeGedrueckt()) System.out.println("lol");
 
-            if (tasti.wurdeTasteGedrueckt(Tastatur.BesondereTasten.ENTER)){
+            if (tasti.wurdeTasteGedrueckt(Tastatur.Tasten.ENTER)){
                 System.out.println("lolaaaaaa");
             }
 

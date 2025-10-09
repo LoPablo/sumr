@@ -10,7 +10,7 @@ import java.awt.event.*;
  * <h2>Spickzettel</h2>
  * <ul>
  *   <li>{@link #wurdeTasteGedrueckt(char)} – einmaliges Drücken per Buchstabe/Ziffer (case-insensitive).</li>
- *   <li>{@link #wurdeTasteGedrueckt(BesondereTasten)} – einmaliges Drücken per Sondertaste.</li>
+ *   <li>{@link #wurdeTasteGedrueckt(Tasten)} – einmaliges Drücken per Sondertaste.</li>
  *   <li>{@link #istTasteGedrueckt(char)} – hält die Taste gerade? (per KeyCode).</li>
  * </ul>
  *
@@ -35,16 +35,23 @@ public class Tastatur {
     /**
      * Häufig genutzte Sondertasten als komfortable Auswahl.
      */
-    public static enum BesondereTasten {
+    public static enum Tasten {
         ALT(KeyEvent.VK_ALT),
         SHIFT(KeyEvent.VK_SHIFT),
         STRG(KeyEvent.VK_CONTROL),
         LEERTASTE(KeyEvent.VK_SPACE),
-        ENTER(KeyEvent.VK_ENTER);
+        ENTER(KeyEvent.VK_ENTER),
+        HOCH(KeyEvent.VK_UP),
+        RUNTER(KeyEvent.VK_DOWN),
+        LINKS(KeyEvent.VK_LEFT),
+        RECHTS(KeyEvent.VK_RIGHT),
+        ESCAPE(KeyEvent.VK_ESCAPE),
+        PLUS(KeyEvent.VK_PLUS),
+        MINUS(KeyEvent.VK_MINUS);
 
         final int keyCode;
 
-        BesondereTasten(int keyCode) {
+        Tasten(int keyCode) {
             this.keyCode = keyCode;
         }
     }
@@ -125,10 +132,10 @@ public class Tastatur {
      * Prüft, ob die angegebene Sondertaste seit dem letzten Aufruf
      * gedrückt wurde.
      *
-     * @param b Sondertaste aus {@link BesondereTasten}
+     * @param b Sondertaste aus {@link Tasten}
      * @return {@code true}, wenn  gedrückt, sonst {@code false}
      */
-    public boolean wurdeTasteGedrueckt(BesondereTasten b) {
+    public boolean wurdeTasteGedrueckt(Tasten b) {
         return wurdeTasteGedrueckt(b.keyCode);
     }
 

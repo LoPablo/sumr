@@ -1,6 +1,7 @@
 package de.stiftkeppel.sumr;
 
 import java.awt.*;
+import java.awt.event.WindowEvent;
 import javax.swing.*;
 
 /**
@@ -49,12 +50,7 @@ public class Bildschirm {
     public Bildschirm(int xPosition, int yPosition, int breite, int hoehe, String fenstertitel) {
         // initialize JFrame
 
-        if (mainWindow != null) {
-            System.out.println("Es kann nur einen de.stiftkeppel.sumr.Bildschirm geben.");
-            return;
-        } else {
-            mainWindow = this;
-        }
+
 
         frame = new JFrame();
         frame.setTitle(fenstertitel);
@@ -71,6 +67,8 @@ public class Bildschirm {
 
         timer = new libFrameTimer(16660000);
         timer.startFrame();
+
+        mainWindow = this;
     }
 
     /**
@@ -197,6 +195,14 @@ public class Bildschirm {
         } catch (Exception e) {
             // ignoriert Ausnahme
         }
+    }
+
+    public void schließen(){
+        frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
+    }
+
+    public void zeichnungAnzeigen(){
+        this.zeichneAlles();
     }
 
 }
